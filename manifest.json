@@ -10,12 +10,21 @@
   "background": {
     "service_worker": "background.js"
   },
-  "content_scripts": [
-    {
-      "js": ["scripts/content.js"],
-      "matches": [
-        "*://*.storyblocks.com/*"
-      ]
-    }
-  ]
+  "permissions": [
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://storyblocks.toolsfrog.com/*"
+  ],
+  "content_scripts": [{
+    "css": ["scripts/select2.min.css"],
+    "js": ["scripts/jquery.min.js", "scripts/select2.min.js", "scripts/axios.min.js", "scripts/content.js"],
+    "matches": [
+      "*://*.storyblocks.com/*",
+      "*://storyblocks.toolsfrog.com/*",
+      "file:///*"
+    ]
+  }]
 }
