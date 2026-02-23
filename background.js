@@ -20,7 +20,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 
   if (request.action === "GET_CATEGORIES") {
-    fetch('http://127.0.0.1:8000/api/categories', {
+    fetch('http://inertiajs-footage.test/api/categories', {
       method: 'GET',
       headers: {
         'Accept': 'application/json'
@@ -33,7 +33,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 
   if (request.action === "SAVE_VIDEO_DATA") {
-    fetch('http://127.0.0.1:8000/api/video/create', {
+    fetch('http://inertiajs-footage.test/api/video/create', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -72,6 +72,26 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     });
     
     return true; // Keep channel open for async response
+  }
+
+  if (request.action === "CHECK_VIDEO_STATUS") {
+    if (!request.assetId) {
+      sendResponse({ success: false, error: 'Missing assetId' });
+      return;
+    }
+
+    const url = 'http://inertiajs-footage.test/api/' + encodeURIComponent(request.assetId) + '/check-video';
+
+    fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+      .then(response => response.json())
+      .then(data => sendResponse({ success: true, data: data }))
+      .catch(error => sendResponse({ success: false, error: error.toString() }));
+    return true;
   }
 });
 
